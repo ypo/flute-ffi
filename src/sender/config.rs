@@ -6,7 +6,7 @@ use std::{
 
 use flute::sender::PriorityQueue;
 
-use crate::sender::carouselrepeat::CCarouselRepeat;
+use crate::sender::{carouselrepeat::CCarouselRepeat, publishmode::CFDTPublishMode};
 
 #[repr(C)]
 pub struct CSenderConfig {
@@ -535,4 +535,19 @@ pub unsafe extern "C" fn c_sender_config_remove_priority_queue(
     priority: u32,
 ) {
     sender.as_mut().remove_priority_queue(priority);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn c_sender_config_get_publish_mode(
+    sender: &CSenderConfig,
+    fdt_publish_mode: CFDTPublishMode,
+) {
+    sender.as_mut().fdt_publish_mode = fdt_publish_mode.to_fdt_publish_mode();
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn c_sender_config_set_publish_mode(
+    sender: &CSenderConfig,
+) -> CFDTPublishMode {
+    CFDTPublishMode::from_fdt_publish_mode(sender.as_mut().fdt_publish_mode)
 }

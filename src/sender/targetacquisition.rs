@@ -3,6 +3,7 @@ use std::time::SystemTime;
 use flute::sender::TargetAcquisition;
 
 #[repr(u8)]
+#[allow(dead_code)]
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum CTargetAcquisitionMode {
     /// The target acquisition will be as fast as possible.

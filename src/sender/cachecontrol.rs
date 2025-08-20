@@ -3,6 +3,7 @@ use std::time::SystemTime;
 use flute::sender::CacheControl;
 
 #[repr(u8)]
+#[allow(dead_code)]
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum CCacheControlMode {
     /// No caching is allowed.
